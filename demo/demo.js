@@ -197,8 +197,9 @@
         for(var i=0;i<d.length;i++){var c=d[i].cari;if(c.indexOf(q)>=0&&c.indexOf(q2)>=0)ketemu++}}
       var t4=performance.now();
       function f(ms){return ms<1?'<1 ms':ms<1000?Math.round(ms)+' ms':(ms/1000).toFixed(2).replace('.',',')+' detik'}
+      var avgSearchMs=(t4-t3)/1000;
       $('u-buat').textContent=f(t1-t0);$('u-status').textContent=f(t2-t1);
-      $('u-cari').textContent=((t4-t3)/1000).toFixed(2).replace('.',',')+' ms';$('u-total').textContent=f(t4-t3);
+      $('u-cari').textContent=avgSearchMs.toFixed(3).replace('.',',')+' ms';$('u-total').textContent=f(t4-t3);
       $('hasil-uji').hidden=false;
       var c=$('u-cat');c.hidden=false;c.textContent='Diukur di perangkat Anda dengan pencarian penuh tanpa indeks. Hasil ini hanya menggambarkan simulasi di browser dan tidak dapat dibandingkan langsung dengan sistem produksi. Uji ini tidak mengukur beban banyak pengguna sekaligus, jaringan, atau kinerja basis data.';
       btn.disabled=false;btn.textContent='Jalankan ulang';
