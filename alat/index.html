@@ -49,12 +49,12 @@
     <div class="blok-judul">
       <div>
         <h2 id="h-ss">Safety stock dan reorder point</h2>
-        <p class="rumus">Safety stock adalah stok cadangan untuk menghadapi pemakaian yang berubah-ubah selama menunggu barang datang. Reorder point adalah batas stok saat Anda perlu mulai memesan kembali.</p>
+        <p class="rumus">Safety stock adalah stok cadangan untuk menghadapi pemakaian yang berubah-ubah selama menunggu barang datang. Reorder point adalah batas stok saat Anda perlu mulai memesan kembali. Rumus yang digunakan: safety stock = Z × simpangan baku pemakaian harian × √lead time; reorder point = (rata-rata pemakaian harian × lead time) + safety stock.</p>
       </div>
       <div>
         <form class="form" id="f-ss" onsubmit="return false">
           <div><label for="ss-d">Rata-rata pemakaian setiap hari</label><input id="ss-d" type="number" min="0" step="any" value="40" inputmode="decimal"><span class="bantu">Contoh: rata-rata 40 unit keluar setiap hari.</span></div>
-          <div><label for="ss-s">Tingkat perubahan pemakaian harian (simpangan baku)</label><input id="ss-s" type="number" min="0" step="any" value="12" inputmode="decimal"><span class="bantu">Angka ini menunjukkan seberapa jauh pemakaian harian biasanya berubah dari rata-ratanya. Gunakan data historis harian.</span></div>
+          <div><label for="ss-s">Tingkat perubahan pemakaian harian (simpangan baku)</label><input id="ss-s" type="number" min="0" step="any" value="12" inputmode="decimal"><span class="bantu">Angka ini menunjukkan seberapa jauh pemakaian harian biasanya berubah dari rata-ratanya. Gunakan data pemakaian harian beberapa bulan terakhir. Di Excel, simpangan baku dapat dihitung dengan STDEV.S.</span></div>
           <div><label for="ss-l">Lead time pengadaan (hari)</label><input id="ss-l" type="number" min="0" step="any" value="7" inputmode="decimal"><span class="bantu">Hitung sejak pemesanan dilakukan sampai barang siap digunakan.</span></div>
           <div><label for="ss-z">Target tingkat layanan</label>
             <select id="ss-z"><option value="1.28">90%</option><option value="1.65" selected>95%</option><option value="1.96">97,5%</option><option value="2.33">99%</option></select>
@@ -64,7 +64,7 @@
           <dt>Safety stock</dt><dd id="o-ss">–</dd>
           <dt>Reorder point</dt><dd id="o-rop">–</dd>
           <dt>Permintaan selama lead time</dt><dd id="o-ld">–</dd>
-        </dl><p class="catat"><strong>Cara membaca:</strong> saat stok tersedia menyentuh reorder point, mulai proses pemesanan. Safety stock adalah cadangan di luar perkiraan pemakaian selama lead time. Hasil dibulatkan ke atas. Rumus ini mengasumsikan lead time relatif tetap dan variasi pemakaian dapat diwakili simpangan baku harian.</p></div>
+        </dl><p class="catat"><strong>Cara membaca:</strong> saat stok tersedia menyentuh reorder point, mulai proses pemesanan. Safety stock adalah cadangan di luar perkiraan pemakaian selama lead time. Hasil dibulatkan ke atas. Contoh nilai awal: pemakaian 40 unit/hari, simpangan baku 12, lead time 7 hari, dan target 95% menghasilkan safety stock sekitar 53 unit dan reorder point 333 unit. Rumus ini mengasumsikan lead time relatif tetap dan variasi pemakaian dapat diwakili simpangan baku harian.</p></div>
       </div>
     </div>
   </section>
