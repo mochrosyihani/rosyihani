@@ -60,6 +60,7 @@
             <select id="ss-z"><option value="1.28">90%</option><option value="1.65" selected>95%</option><option value="1.96">97,5%</option><option value="2.33">99%</option></select>
             <span class="bantu">Target peluang stok mencukupi selama lead time, dengan asumsi model perhitungan ini sesuai untuk pola pemakaian Anda.</span></div>
         </form>
+        <p id="ss-error" class="catat" role="alert" hidden>Periksa kembali input. Semua angka harus diisi dengan nilai nol atau lebih.</p>
         <div class="hasil" aria-live="polite"><dl>
           <dt>Safety stock</dt><dd id="o-ss">–</dd>
           <dt>Reorder point</dt><dd id="o-rop">–</dd>
@@ -90,7 +91,7 @@
     <div class="blok-judul">
       <div>
         <h2 id="h-opname">Selisih stock opname</h2>
-        <p class="rumus">Bandingkan jumlah yang tercatat di sistem dengan hasil hitung fisik. Kalkulator menunjukkan jumlah yang cocok, jumlah yang berbeda, dan dampak selisihnya dalam rupiah.</p>
+        <p class="rumus">Bandingkan jumlah yang tercatat di sistem dengan hasil hitung fisik. Kalkulator menghitung persentase baris barang yang cocok, jumlah baris yang berbeda, dan dampak selisihnya dalam rupiah.</p>
       </div>
       <div>
         <div class="tabel-bungkus"><table class="data" id="t-opname">
@@ -99,10 +100,10 @@
         </table></div>
         <div class="baris-aksi"><button type="button" class="tombol-kecil" id="tambah-opname">Tambah barang</button></div><p class="catat"><strong>Cara membaca:</strong> akurasi dihitung dari jumlah baris barang bernama yang jumlah fisiknya sama dengan catatan sistem, dibagi seluruh baris barang bernama yang diperiksa. Selisih positif berarti fisik lebih banyak; selisih negatif berarti fisik lebih sedikit. Periksa penyebab sebelum melakukan penyesuaian stok.</p>
         <div class="hasil" aria-live="polite"><dl>
-          <dt>Akurasi stok</dt><dd id="o-akurasi">–</dd>
+          <dt>Persentase item cocok</dt><dd id="o-akurasi">–</dd>
           <dt>Total selisih nilai</dt><dd id="o-selisih">–</dd>
           <dt>Barang dengan selisih</dt><dd id="o-jml">–</dd>
-        </dl><p class="catat">Selisih bernilai negatif berarti fisik lebih sedikit dari catatan sistem. Setiap selisih perlu ditelusuri penyebabnya, bukan hanya disesuaikan.</p></div>
+        </dl><p class="catat">Persentase item cocok = jumlah baris barang dengan kuantitas fisik sama dengan sistem ÷ seluruh baris barang valid yang diperiksa. Ini bukan ukuran akurasi kuantitas agregat berbobot jumlah unit. Selisih bernilai negatif berarti fisik lebih sedikit dari catatan sistem. Telusuri penyebab setiap selisih sebelum penyesuaian.</p></div>
       </div>
     </div>
   </section>
