@@ -6,7 +6,7 @@
 <title>Dashboard kontrol gudang (data fiktif) – Moch Rosyihani</title>
 <meta name="description" content="Dashboard kontrol gudang dengan data fiktif: nilai persediaan, buffer stock, barang yang perlu dipesan, barang tidak bergerak, hasil stock opname, dan uji 10.000 SKU di browser.">
 <link rel="canonical" href="https://mochrosyihani.github.io/rosyihani/demo/">
-<meta name="theme-color" content="#0F2540">
+<meta name="theme-color" content="#176B68">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
@@ -46,7 +46,18 @@
     <p class="sub">Contoh tampilan kontrol gudang yang saya rancang: kondisi stok, barang yang harus segera dipesan, modal yang tertahan, dan hasil opname dalam satu layar. Semua angka fiktif dan dibuat di browser Anda.</p>
   </section>
 
-  <p class="pita"><strong>Catatan:</strong> halaman ini adalah peragaan. Nama barang, jumlah, dan transaksi dibuat acak oleh program, tidak berasal dari perusahaan mana pun.</p>
+  <p class="pita"><strong>Catatan penting:</strong> ini adalah simulasi portofolio, bukan sistem operasional perusahaan. Nama barang, jumlah stok, harga, transaksi, dan hasil opname merupakan data fiktif yang dibuat di browser Anda.</p>
+
+  <section class="blok" aria-labelledby="h-panduan-demo" style="margin-top:22px">
+    <div class="blok-judul">
+      <h2 id="h-panduan-demo">Panduan membaca dashboard</h2>
+      <div class="isi-teks">
+        <p><strong>Nilai persediaan</strong> adalah perkiraan nilai seluruh stok. <strong>Hari persediaan</strong> memperkirakan berapa hari stok akan bertahan pada laju pemakaian saat ini. <strong>Buffer stock</strong> adalah stok cadangan untuk mengantisipasi perubahan pemakaian atau keterlambatan pengadaan.</p>
+        <p><strong>Di bawah buffer</strong> berarti stok sudah melewati batas cadangan. <strong>Mendekati buffer</strong> berarti stok mulai mendekati batas tersebut. <strong>Barang tidak bergerak</strong> adalah barang yang pada simulasi ini tidak memiliki pemakaian lebih dari 90 hari.</p>
+        <p>Gunakan filter kategori, periode grafik, pencarian nama atau kode barang, dan status untuk melihat data. Klik batang kategori untuk menyaring dashboard ke kategori tersebut.</p>
+      </div>
+    </div>
+  </section>
 
   <div class="saring-dash" role="group" aria-label="Saring dashboard">
     <div><label for="f-kat">Kategori</label><select id="f-kat"><option value="">Semua kategori</option></select></div>
@@ -128,7 +139,7 @@
 
   <section class="ukur" aria-labelledby="h-uji">
     <h2 id="h-uji">Uji simulasi 10.000 SKU</h2>
-    <p>Klik tombol untuk menjalankan uji langsung di perangkat Anda: membuat 10.000 SKU, menghitung status buffer semuanya, lalu melakukan 1.000 pencarian acak. Hasilnya menunjukkan bahwa rancangan data dan pencarian tetap cepat pada skala 10.000 SKU.</p>
+    <p>Klik tombol untuk mengukur waktu yang dibutuhkan perangkat Anda dalam membuat 10.000 SKU, menghitung status buffer, dan menjalankan 1.000 pencarian. Hasil hanya menggambarkan simulasi di browser pada perangkat saat ini; bukan tolok ukur performa sistem produksi atau banyak pengguna sekaligus.</p>
     <button type="button" class="tombol-kecil" id="jalankan">Jalankan uji</button>
     <dl id="hasil-uji" hidden>
       <div><dt>Buat 10.000 SKU</dt><dd id="u-buat">–</dd></div>
@@ -142,7 +153,7 @@
   <section class="blok" aria-labelledby="h-fitur" style="margin-top:44px">
     <div class="blok-judul">
       <h2 id="h-fitur">Yang tidak terlihat di demo ini</h2>
-      <div class="isi-teks"><p>Di sistem aslinya ada form permintaan barang digital dengan persetujuan atasan lewat tautan (stok langsung terpotong), stock opname harian dengan scan barcode, serta laporan buffer stock otomatis. Bagian itu bekerja dengan data nyata perusahaan, sehingga tidak ditampilkan di sini. Untuk melihat cara hitung di balik pantauan buffer, coba <a href="../alat/">kalkulator persediaan</a>.</p></div>
+      <div class="isi-teks"><p>Sistem yang saya rancang juga mencakup alur permintaan barang digital, persetujuan, pencatatan pengeluaran, dan laporan buffer stock. Data operasional perusahaan tidak ditampilkan di demo ini. Penerapan label barcode yang saya lakukan merupakan bagian dari pekerjaan saya di SCTK, bukan fitur yang sedang diperagakan oleh simulasi ini. Untuk melihat cara hitung di balik pantauan buffer, coba <a href="../alat/">kalkulator persediaan</a>.</p></div>
     </div>
   </section>
 </div>
