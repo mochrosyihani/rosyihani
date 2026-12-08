@@ -200,7 +200,7 @@
       $('u-buat').textContent=f(t1-t0);$('u-status').textContent=f(t2-t1);
       $('u-cari').textContent=((t4-t3)/1000).toFixed(2).replace('.',',')+' ms';$('u-total').textContent=f(t4-t3);
       $('hasil-uji').hidden=false;
-      var c=$('u-cat');c.hidden=false;c.textContent='Diukur di perangkat Anda dengan pencarian penuh tanpa indeks. Sistem sungguhan memakai basis data dengan indeks, sehingga lebih cepat lagi. Uji ini hanya menguji data dan pencarian di browser, bukan beban banyak pengguna sekaligus.';
+      var c=$('u-cat');c.hidden=false;c.textContent='Diukur di perangkat Anda dengan pencarian penuh tanpa indeks. Hasil ini hanya menggambarkan simulasi di browser dan tidak dapat dibandingkan langsung dengan sistem produksi. Uji ini tidak mengukur beban banyak pengguna sekaligus, jaringan, atau kinerja basis data.';
       btn.disabled=false;btn.textContent='Jalankan ulang';
     },30);
   });
