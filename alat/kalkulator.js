@@ -62,8 +62,10 @@
     tr.appendChild(su);tr.appendChild(sn);tr.appendChild(hapus(tr,ringkas));tbO.appendChild(tr);h();
   }
   function ringkas(){
-    var n=tbO.rows.length,cocok=0,nilai=0,beda=0;
+    var n=0,cocok=0,nilai=0,beda=0;
     [].forEach.call(tbO.rows,function(r){
+      if(!r.cells[0].firstChild.value.trim())return;
+      n++;
       var u=num(r.cells[2].firstChild.value)-num(r.cells[1].firstChild.value);
       if(u===0)cocok++;else beda++;
       nilai+=u*num(r.cells[3].firstChild.value);
