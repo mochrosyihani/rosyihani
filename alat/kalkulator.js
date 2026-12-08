@@ -39,7 +39,7 @@
     tr.appendChild(hapus(tr,total));tbN.appendChild(tr);h();
   }
   function total(){
-    var t=0;[].forEach.call(tbN.rows,function(r){t+=num(r.cells[1].firstChild.value)*num(r.cells[2].firstChild.value)});
+    var t=0;[].forEach.call(tbN.rows,function(r){if(r.cells[0].firstChild.value.trim())t+=num(r.cells[1].firstChild.value)*num(r.cells[2].firstChild.value)});
     $('o-total').textContent=fmt.format(t);
   }
   barisNilai('Bearing 6204',120,45000);barisNilai('Oli hidrolik 20 L',18,980000);barisNilai('Sarung tangan',300,12500);
