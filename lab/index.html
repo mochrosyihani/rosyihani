@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intelligence Lab | Moch Rosyihani</title>
+<meta name="description" content="Laboratorium digital Moch Rosyihani: simulasi warehouse, inventory intelligence, alat keputusan persediaan, dan demonstrasi sistem gudang.">
+<link rel="canonical" href="https://mochrosyihani.github.io/rosyihani/lab/">
+<meta name="theme-color" content="#091512">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="lab.css">
+</head>
+<body class="lab-page">
+<a class="skip" href="#main">Lewati ke konten</a>
+<header class="lab-header">
+  <a class="lab-brand" href="../"><span class="brand-mark">R<span>.</span></span><span>ROSYIHANI <small>INTELLIGENCE LAB</small></span></a>
+  <nav aria-label="Navigasi utama"><a href="../">Portfolio</a><a href="#modules">Modules</a><a href="#decision">Decision tools</a><a href="../cv/CV-Moch-Rosyihani.pdf" target="_blank" rel="noopener">CV ↗</a></nav>
+  <a class="header-contact" href="mailto:mochrosyihani@gmail.com">Contact ↗</a>
+</header>
+<main id="main">
+<section class="lab-hero">
+  <div class="hero-grid"></div>
+  <div class="lab-wrap hero-content">
+    <p class="eyebrow"><i></i> PERSONAL DIGITAL LAB <span>SYS / 001</span></p>
+    <div class="hero-title-row">
+      <div><h1>Think in systems.<br><em>Operate with insight.</em></h1><p class="hero-copy">Ruang eksplorasi untuk memahami alur gudang, membaca kondisi persediaan, dan menguji keputusan operasional melalui simulasi interaktif.</p></div>
+      <div class="hero-stamp"><span>MR</span><small>WAREHOUSE<br>INTELLIGENCE<br>INTERFACE</small></div>
+    </div>
+    <div class="hero-meta"><span>BUILT BY <b>MOCH ROSYIHANI</b></span><span>WAREHOUSE · INVENTORY · SYSTEMS</span><span class="demo-pill"><i></i> DEMO ENVIRONMENT</span></div>
+  </div>
+</section>
+
+<section class="lab-wrap command-overview" aria-label="Ringkasan command center">
+  <div class="section-head"><div><p class="eyebrow dark">01 / COMMAND OVERVIEW</p><h2>Operational snapshot</h2></div><span class="snapshot-tag">SIMULATED DATA · LOCAL SESSION</span></div>
+  <div class="kpi-grid">
+    <article class="kpi"><span>ACTIVE SKU</span><strong id="kpi-sku">1,248</strong><small><i class="up"></i> Sample inventory</small><b class="kpi-index">KPI / 01</b></article>
+    <article class="kpi"><span>LOW STOCK ALERT</span><strong id="kpi-low">08</strong><small>Items at or below reorder point</small><b class="kpi-index">KPI / 02</b></article>
+    <article class="kpi"><span>STOCK VALUE</span><strong>Rp 428,6 jt</strong><small>Illustrative valuation</small><b class="kpi-index">KPI / 03</b></article>
+    <article class="kpi"><span>ORDER FULFILLMENT</span><strong>96,4%</strong><small>Example service indicator</small><b class="kpi-index">KPI / 04</b></article>
+  </div>
+  <p class="data-note"><span>ⓘ</span> Seluruh angka, item, nilai, dan indikator pada halaman ini merupakan data fiktif untuk demonstrasi. Tidak terhubung ke gudang atau sistem perusahaan mana pun.</p>
+</section>
+
+<section class="lab-wrap" id="modules">
+  <div class="section-head"><div><p class="eyebrow dark">02 / SYSTEM MODULES</p><h2>Explore the operation</h2></div><p class="section-desc">Pilih modul untuk mengeksplorasi proses dan melihat bagaimana informasi operasional saling terhubung.</p></div>
+  <div class="module-grid">
+    <article class="module-card flow-card">
+      <div class="module-top"><span>MODULE 01</span><span class="module-status">INTERACTIVE</span></div>
+      <h3>Warehouse flow simulator</h3><p>Telusuri siklus material dari penerimaan hingga pengeluaran.</p>
+      <div class="flow-track" aria-label="Alur proses gudang">
+        <button class="flow-node selected" data-flow="receive"><b>01</b><span>Receiving</span></button><i></i><button class="flow-node" data-flow="store"><b>02</b><span>Storage</span></button><i></i><button class="flow-node" data-flow="issue"><b>03</b><span>Issuing</span></button>
+      </div>
+      <div class="flow-output" aria-live="polite"><small id="flow-step">PROCESS 01 / INBOUND</small><h4 id="flow-title">Terima dan verifikasi.</h4><p id="flow-copy">Cocokkan dokumen, identitas item, kuantitas, dan kondisi barang sebelum transaksi penerimaan dicatat.</p></div>
+    </article>
+    <article class="module-card transaction-card">
+      <div class="module-top"><span>MODULE 02</span><span class="module-status">LOCAL SIMULATION</span></div>
+      <h3>Stock movement console</h3><p>Uji transaksi sederhana dan lihat saldo berubah secara langsung.</p>
+      <div class="balance-panel"><span>SIMULATED ITEM · MAT-001</span><strong id="balance">240 <small>PCS</small></strong><small>Current on-hand balance</small></div>
+      <div class="transaction-form">
+        <label for="movement-type">Transaction</label><select id="movement-type"><option value="in">Barang masuk (+)</option><option value="out">Barang keluar (−)</option></select>
+        <label for="movement-qty">Quantity</label><input id="movement-qty" type="number" min="1" max="240" value="10" inputmode="numeric">
+        <button class="action-button" id="apply-movement" type="button">Process transaction <span>↗</span></button>
+        <p class="form-feedback" id="movement-feedback" aria-live="polite">Perubahan hanya berlaku pada sesi halaman ini.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="lab-wrap inventory-section">
+  <div class="section-head"><div><p class="eyebrow dark">03 / INVENTORY INTELLIGENCE</p><h2>Inventory visibility</h2></div><p class="section-desc">Contoh daftar persediaan untuk memperlihatkan status stok dan kebutuhan tindak lanjut.</p></div>
+  <div class="inventory-panel">
+    <div class="inventory-toolbar"><div><b>Inventory register</b><small>DEMO DATASET / 06 SAMPLE ITEMS</small></div><input id="inventory-search" type="search" placeholder="Cari kode atau nama barang..." aria-label="Cari barang"><select id="inventory-filter" aria-label="Filter status"><option value="all">Semua status</option><option value="low">Low stock</option><option value="safe">Healthy</option><option value="over">Overstock</option></select></div>
+    <div class="table-scroll"><table><thead><tr><th>ITEM CODE</th><th>ITEM DESCRIPTION</th><th>ON HAND</th><th>REORDER POINT</th><th>STATUS</th></tr></thead><tbody id="inventory-body">
+      <tr data-status="low"><td>MAT-001</td><td>Sealant compound</td><td>24 PCS</td><td>40 PCS</td><td><span class="status low">LOW STOCK</span></td></tr>
+      <tr data-status="safe"><td>MAT-002</td><td>Pipe fitting 2 inch</td><td>186 PCS</td><td>60 PCS</td><td><span class="status safe">HEALTHY</span></td></tr>
+      <tr data-status="over"><td>MAT-003</td><td>Protective coating</td><td>420 LTR</td><td>90 LTR</td><td><span class="status over">OVERSTOCK</span></td></tr>
+      <tr data-status="low"><td>MAT-004</td><td>Gasket rubber</td><td>18 PCS</td><td>25 PCS</td><td><span class="status low">LOW STOCK</span></td></tr>
+      <tr data-status="safe"><td>MAT-005</td><td>Safety gloves</td><td>320 PAIR</td><td>100 PAIR</td><td><span class="status safe">HEALTHY</span></td></tr>
+      <tr data-status="safe"><td>MAT-006</td><td>Cleaning solution</td><td>75 LTR</td><td>30 LTR</td><td><span class="status safe">HEALTHY</span></td></tr>
+    </tbody></table></div>
+    <div class="table-foot"><span id="visible-count">Showing 6 sample records</span><span>STATUS RULE: ON HAND VS REORDER POINT</span></div>
+  </div>
+</section>
+
+<section class="decision-section" id="decision">
+  <div class="lab-wrap decision-layout">
+    <div class="decision-intro"><p class="eyebrow">04 / DECISION INTELLIGENCE</p><h2>Make the next move<br><em>with data.</em></h2><p>Gunakan kalkulator ringkas untuk menguji kebutuhan buffer dan titik pemesanan ulang. Hasil bergantung pada asumsi input yang dimasukkan.</p><a href="../alat/">Buka semua kalkulator ↗</a></div>
+    <div class="decision-tool">
+      <div class="tool-heading"><span>REORDER POINT CALCULATOR</span><span>TOOL / 01</span></div>
+      <p class="tool-formula">ROP = (Daily Usage × Lead Time) + Safety Stock</p>
+      <div class="tool-inputs">
+        <label>Rata-rata pemakaian / hari<input id="daily-use" type="number" min="0" step="any" value="12"></label>
+        <label>Lead time (hari)<input id="lead-time" type="number" min="0" step="any" value="7"></label>
+        <label>Safety stock<input id="safety-stock" type="number" min="0" step="any" value="30"></label>
+      </div>
+      <div class="result-panel"><span>REORDER POINT</span><strong id="rop-result">114 <small>UNIT</small></strong><p id="rop-explain">Pesan ulang saat stok tersedia mencapai 114 unit.</p></div>
+      <p class="tool-note">Simulasi edukatif. Belum memperhitungkan variasi permintaan, variasi lead time, MOQ, atau kebijakan pemasok.</p>
+    </div>
+  </div>
+</section>
+
+<section class="lab-wrap next-step">
+  <div><p class="eyebrow dark">05 / CONTINUE EXPLORING</p><h2>From operational insight<br>to practical systems.</h2><p>Laboratorium ini adalah pintu masuk. Lanjutkan ke demo dashboard, kalkulator persediaan, studi kasus, atau profil profesional.</p></div>
+  <div class="next-links"><a href="../demo/"><span>01</span> Dashboard demo <b>↗</b></a><a href="../alat/"><span>02</span> Inventory tools <b>↗</b></a><a href="../#kasus"><span>03</span> Case studies <b>↗</b></a><a href="../"><span>04</span> Professional profile <b>↗</b></a></div>
+</section>
+</main>
+<footer class="lab-footer"><div class="lab-wrap"><a href="../">← Back to Moch Rosyihani portfolio</a><span>ROSYIHANI INTELLIGENCE LAB · DEMONSTRATION ENVIRONMENT</span><span>© 2026 MOCH ROSYIHANI</span></div></footer>
+<script src="lab.js" defer></script>
+</body>
+</html>
