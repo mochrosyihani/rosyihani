@@ -3,3 +3,46 @@
 @media(max-width:850px){.lab-header{padding:0 24px}.lab-header nav{gap:14px}.module-grid,.decision-layout{grid-template-columns:1fr}.decision-layout{gap:28px}.kpi-grid{grid-template-columns:repeat(2,1fr)}.next-step{grid-template-columns:1fr;gap:24px}}
 @media(max-width:600px){.lab-wrap{width:calc(100% - 32px)}.lab-header{height:64px;padding:0 16px}.lab-header nav{display:none}.header-contact{font-size:.68rem}.lab-hero{padding:60px 0 28px}.hero-title-row{align-items:flex-start}.hero-stamp{width:80px;height:80px;flex-basis:80px;transform:none}.hero-stamp>span{font-size:1.5rem}.hero-stamp small{font-size:.36rem}.hero-meta{margin-top:36px;font-size:.52rem}.demo-pill{margin-left:0}.section-head{align-items:flex-start;flex-direction:column;gap:10px}.kpi-grid{gap:8px}.kpi{padding:14px;min-height:132px}.kpi-index{top:13px;right:12px;font-size:.45rem}.kpi>span{font-size:.53rem}.kpi small{font-size:.6rem}.module-card{padding:17px}.flow-track{gap:5px}.flow-node{min-width:0;padding:9px 7px}.flow-node span{font-size:.58rem}.flow-track>i{min-width:10px}.inventory-toolbar{flex-wrap:wrap}.inventory-toolbar>div{width:100%;margin-bottom:5px}.inventory-toolbar input{max-width:none;flex:1}.inventory-toolbar select{width:130px}.table-foot{flex-direction:column}.decision-tool{padding:17px}.tool-inputs{grid-template-columns:1fr}.next-step{padding-top:55px;padding-bottom:55px}.lab-footer .lab-wrap{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Contrast refinement: brighter blue-teal accents on dark surfaces */
+.lab-page .lab-hero .eyebrow,
+.lab-page .lab-hero .eyebrow span,
+.lab-page .hero-meta,
+.lab-page .hero-meta b,
+.lab-page .demo-pill,
+.lab-page .hero-stamp,
+.lab-page .hero-stamp small,
+.lab-page .module-top,
+.lab-page .module-status,
+.lab-page .flow-node b,
+.lab-page .flow-output small,
+.lab-page .balance-panel>span,
+.lab-page .transaction-form label,
+.lab-page .form-feedback,
+.lab-page .decision-intro .eyebrow,
+.lab-page .decision-intro>a,
+.lab-page .tool-heading,
+.lab-page .tool-inputs label,
+.lab-page .result-panel>span {
+  color:#b3ead9;
+}
+.lab-page .hero-meta {color:#a5cbbb}
+.lab-page .hero-meta b {color:#effff7}
+.lab-page .eyebrow span {color:#a5d8c5}
+.lab-page .module-card>p,
+.lab-page .flow-output p,
+.lab-page .balance-panel>small,
+.lab-page .decision-intro>p:not(.eyebrow),
+.lab-page .tool-note {color:#c0d2c8}
+.lab-page .flow-node {color:#d3e5dc}
+.lab-page .flow-node.selected {color:#f2fff8}
+.lab-page .transaction-form select,
+.lab-page .transaction-form input,
+.lab-page .tool-inputs input {color:#f0fbf5}
+.lab-page .decision-intro h2 em {color:#b6f0df}
+.lab-page .result-panel strong {color:#d0ffe9}
+.lab-page .section-head .eyebrow.dark,
+.lab-page .data-note span,
+.lab-page .next-links a span,
+.lab-page .next-links a b {color:#236f61}
+.lab-page .inventory-panel td:first-child {color:#236f61}
+.lab-page .next-links a:hover {color:#236f61}
