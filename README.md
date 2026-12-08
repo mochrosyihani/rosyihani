@@ -11,6 +11,12 @@ Personal portfolio and practical digital workspace by Moch Rosyihani, focused on
 - **WordPress articles and service information:** https://rosyihani.wordpress.com/
 - **Source repository:** https://github.com/mochrosyihani/rosyihani
 
+## Project guidance
+
+- **Repository instructions for AI contributors:** [AGENTS.md](AGENTS.md)
+- **Full strategic and working standard:** [Rosyihani Digital Partner Master Skill](docs/ROSYIHANI_DIGITAL_PARTNER_MASTER_SKILL.md)
+- **Documentation index:** [docs/README.md](docs/README.md)
+
 ## Project areas
 
 | Area | Purpose |
