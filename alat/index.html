@@ -6,7 +6,7 @@
 <title>Kalkulator Persediaan Gudang – Moch Rosyihani</title>
 <meta name="description" content="Kalkulator gratis untuk safety stock, reorder point, nilai persediaan, dan selisih stock opname. Dihitung langsung di browser Anda.">
 <link rel="canonical" href="https://mochrosyihani.github.io/rosyihani/alat/">
-<meta name="theme-color" content="#0F2540">
+<meta name="theme-color" content="#176B68">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
@@ -42,29 +42,29 @@
   <section class="judul-halaman">
     <p class="remah"><a href="../index.html">Beranda</a> / Kalkulator</p>
     <h1>Kalkulator persediaan gudang</h1>
-    <p class="sub">Empat perhitungan yang saya pakai untuk menjaga stok tetap akurat dan tidak kehabisan. Semua dihitung di browser Anda, tidak ada data yang dikirim ke mana pun.</p>
+    <p class="sub">Alat bantu sederhana untuk menghitung stok pengaman, menentukan kapan harus memesan ulang, menghitung nilai persediaan, dan mengevaluasi hasil stock opname. Isi angka sesuai kondisi gudang Anda; perhitungan berlangsung di browser dan tidak dikirim ke server.</p>
   </section>
 
   <section class="blok" aria-labelledby="h-ss">
     <div class="blok-judul">
       <div>
         <h2 id="h-ss">Safety stock dan reorder point</h2>
-        <p class="rumus">Safety stock = Z × simpangan baku permintaan harian × √lead time.<br>Reorder point = rata-rata permintaan harian × lead time + safety stock.</p>
+        <p class="rumus">Safety stock adalah stok cadangan untuk menghadapi pemakaian yang berubah-ubah selama menunggu barang datang. Reorder point adalah batas stok saat Anda perlu mulai memesan kembali.</p>
       </div>
       <div>
         <form class="form" id="f-ss" onsubmit="return false">
-          <div><label for="ss-d">Rata-rata permintaan per hari</label><input id="ss-d" type="number" min="0" step="any" value="40" inputmode="decimal"><span class="bantu">Satuan barang</span></div>
-          <div><label for="ss-s">Simpangan baku permintaan harian</label><input id="ss-s" type="number" min="0" step="any" value="12" inputmode="decimal"><span class="bantu">Seberapa naik-turun permintaan</span></div>
-          <div><label for="ss-l">Lead time pengadaan (hari)</label><input id="ss-l" type="number" min="0" step="any" value="7" inputmode="decimal"><span class="bantu">Dari pesan sampai barang tiba</span></div>
-          <div><label for="ss-z">Tingkat layanan</label>
+          <div><label for="ss-d">Rata-rata pemakaian setiap hari</label><input id="ss-d" type="number" min="0" step="any" value="40" inputmode="decimal"><span class="bantu">Contoh: rata-rata 40 unit keluar setiap hari.</span></div>
+          <div><label for="ss-s">Tingkat perubahan pemakaian harian (simpangan baku)</label><input id="ss-s" type="number" min="0" step="any" value="12" inputmode="decimal"><span class="bantu">Angka ini menunjukkan seberapa jauh pemakaian harian biasanya berubah dari rata-ratanya. Gunakan data historis harian.</span></div>
+          <div><label for="ss-l">Lead time pengadaan (hari)</label><input id="ss-l" type="number" min="0" step="any" value="7" inputmode="decimal"><span class="bantu">Hitung sejak pemesanan dilakukan sampai barang siap digunakan.</span></div>
+          <div><label for="ss-z">Target tingkat layanan</label>
             <select id="ss-z"><option value="1.28">90%</option><option value="1.65" selected>95%</option><option value="1.96">97,5%</option><option value="2.33">99%</option></select>
-            <span class="bantu">Peluang tidak kehabisan stok</span></div>
+            <span class="bantu">Target peluang stok mencukupi selama lead time, dengan asumsi model perhitungan ini sesuai untuk pola pemakaian Anda.</span></div>
         </form>
         <div class="hasil" aria-live="polite"><dl>
           <dt>Safety stock</dt><dd id="o-ss">–</dd>
           <dt>Reorder point</dt><dd id="o-rop">–</dd>
           <dt>Permintaan selama lead time</dt><dd id="o-ld">–</dd>
-        </dl><p class="catat">Pesan ulang saat stok tersedia menyentuh angka reorder point. Hasil dibulatkan ke atas.</p></div>
+        </dl><p class="catat"><strong>Cara membaca:</strong> saat stok tersedia menyentuh reorder point, mulai proses pemesanan. Safety stock adalah cadangan di luar perkiraan pemakaian selama lead time. Hasil dibulatkan ke atas. Rumus ini mengasumsikan lead time relatif tetap dan variasi pemakaian dapat diwakili simpangan baku harian.</p></div>
       </div>
     </div>
   </section>
@@ -73,7 +73,7 @@
     <div class="blok-judul">
       <div>
         <h2 id="h-nilai">Nilai persediaan</h2>
-        <p class="rumus">Nilai = jumlah × harga per satuan, dijumlahkan untuk semua barang.</p>
+        <p class="rumus">Masukkan nama barang, jumlah yang tersedia, dan harga per unit. Kalkulator mengalikan jumlah dengan harga satuan, lalu menjumlahkan nilai seluruh baris.</p>
       </div>
       <div>
         <div class="tabel-bungkus"><table class="data" id="t-nilai">
@@ -81,7 +81,7 @@
           <tbody></tbody>
           <tfoot><tr><td colspan="3"><strong>Total nilai persediaan</strong></td><td class="n"><strong id="o-total">0</strong></td><td></td></tr></tfoot>
         </table></div>
-        <div class="baris-aksi"><button type="button" class="tombol-kecil" id="tambah-nilai">Tambah baris</button></div>
+        <div class="baris-aksi"><button type="button" class="tombol-kecil" id="tambah-nilai">Tambah barang</button></div><p class="catat">Gunakan harga perolehan atau harga satuan yang konsisten dengan kebijakan pencatatan perusahaan. Contoh barang di tabel hanya data latihan dan dapat Anda ubah.</p>
       </div>
     </div>
   </section>
@@ -90,14 +90,14 @@
     <div class="blok-judul">
       <div>
         <h2 id="h-opname">Selisih stock opname</h2>
-        <p class="rumus">Akurasi = barang yang cocok ÷ jumlah barang yang dihitung.<br>Selisih nilai = (fisik − sistem) × harga.</p>
+        <p class="rumus">Bandingkan jumlah yang tercatat di sistem dengan hasil hitung fisik. Kalkulator menunjukkan jumlah yang cocok, jumlah yang berbeda, dan dampak selisihnya dalam rupiah.</p>
       </div>
       <div>
         <div class="tabel-bungkus"><table class="data" id="t-opname">
           <thead><tr><th>Barang</th><th class="n">Sistem</th><th class="n">Fisik</th><th class="n">Harga (Rp)</th><th class="n">Selisih unit</th><th class="n">Selisih nilai (Rp)</th><th><span class="sr-only">Hapus</span></th></tr></thead>
           <tbody></tbody>
         </table></div>
-        <div class="baris-aksi"><button type="button" class="tombol-kecil" id="tambah-opname">Tambah baris</button></div>
+        <div class="baris-aksi"><button type="button" class="tombol-kecil" id="tambah-opname">Tambah barang</button></div><p class="catat"><strong>Cara membaca:</strong> akurasi dihitung dari jumlah baris barang bernama yang jumlah fisiknya sama dengan catatan sistem, dibagi seluruh baris barang bernama yang diperiksa. Selisih positif berarti fisik lebih banyak; selisih negatif berarti fisik lebih sedikit. Periksa penyebab sebelum melakukan penyesuaian stok.</p>
         <div class="hasil" aria-live="polite"><dl>
           <dt>Akurasi stok</dt><dd id="o-akurasi">–</dd>
           <dt>Total selisih nilai</dt><dd id="o-selisih">–</dd>
