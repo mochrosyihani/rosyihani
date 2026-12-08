@@ -152,3 +152,25 @@ table.data td{border-color:var(--garis);color:var(--teks)}
  h1,h2,h3,.nama,.jabatan{color:#111!important}
  .kontak{background:#fff!important;color:#222!important}
 }
+
+/* Global readability pass: stronger muted text and clearer small labels */
+.nama-panggilan,.fakta dt,.kontak-daftar span,.kaki,
+.remah,.remah a,.meta-artikel,.lanjut p,.judul-halaman .sub,
+.pengantar,.pengantar-kecil,.catatan{
+  color:#53615b;
+}
+.fakta dt,.kontak-daftar span,.kaki,.remah,.meta-artikel{
+  font-size:max(.82rem,1em);
+}
+.blok .rumus,.form .bantu,.hasil .catat,.panel .ket,
+.data-note,.snapshot-tag,.section-desc,.table-foot{
+  color:#53615b;
+}
+.form .bantu,.hasil .catat,.data-note,.snapshot-tag,.table-foot{
+  font-size:max(.78rem,1em);
+}
+table.data th{color:#35443d}
+.tombol-polos,.bagikan .tombol-polos{color:#35443d}
+@media (max-width:720px){
+  .remah,.remah a,.kontak-daftar span,.kaki{font-size:.82rem}
+}

@@ -227,3 +227,36 @@ body{background:#f7f8f6}
   .intelligence-hero .nama,.intelligence-hero .jabatan,.kontak h2{color:#111!important}
   .hero-readout,.twin-console{display:none}
 }
+
+
+/* Readability pass: raise micro-label size and strengthen muted text */
+.intelligence-hero .hero-footline{color:#a8beb3;font-size:.72rem;letter-spacing:.08em}
+.intelligence-hero .nama-panggilan{color:#b7c9c0}
+.hero-readout .readout-head{color:#a8c5b8;font-size:.72rem}
+.hero-readout .readout-live{color:#a8c5b8}
+.hero-readout .readout-row>span{color:#a9beb4;font-size:.76rem}
+.hero-readout .readout-foot{color:#a0b8ac;font-size:.68rem;letter-spacing:.08em}
+.hero-readout .readout-foot b{color:#9de3d5}
+.intelligence-facts .facts-topline{color:#a6c3b6;font-size:.7rem;letter-spacing:.09em}
+.intelligence-facts dt{color:#b3c9bf;font-size:.76rem;letter-spacing:.06em}
+.metrics-note{color:#53615b;font-size:.82rem}
+.console-top,.console-bottom{font-size:.68rem;letter-spacing:.08em}
+.warehouse-label{color:#a9c5b9;font-size:.65rem;letter-spacing:.08em}
+.visual-legend{color:#b0c9bd;font-size:.66rem;letter-spacing:.04em}
+.control-label{color:#a8c9ba;font-size:.7rem;letter-spacing:.1em}
+.twin-tab{color:#d1e2d9;font-size:.68rem}
+.twin-tab span{font-size:.76rem}
+.twin-step{color:#a8d9c8;font-size:.68rem}
+.twin-description>p:last-child{color:#c0d0c7;font-size:.86rem}
+.twin-link{color:#b4f0df;font-size:.82rem}
+.twin-disclaimer{color:#53615b;font-size:.82rem}
+.intelligence-photo figcaption{color:#536f63;font-size:.7rem}
+.readout-head,.readout-foot{letter-spacing:.08em}
+@media(max-width:720px){
+  .hero-footline{font-size:.68rem}
+  .warehouse-label{font-size:.58rem}
+  .visual-legend{font-size:.58rem}
+  .console-top,.console-bottom{font-size:.62rem}
+  .twin-tab{font-size:.64rem}
+  .twin-description>p:last-child{font-size:.84rem}
+}

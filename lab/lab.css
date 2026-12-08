@@ -46,3 +46,57 @@
 .lab-page .next-links a b {color:#236f61}
 .lab-page .inventory-panel td:first-child {color:#236f61}
 .lab-page .next-links a:hover {color:#236f61}
+
+
+/* Full-page readability pass: avoid tiny technical captions and low-contrast gray */
+.lab-page .lab-brand small{color:#a9d5c4;font-size:.68rem}
+.lab-page .lab-header nav a,.lab-page .header-contact{color:#c0d0c8;font-size:.82rem}
+.lab-page .eyebrow,.lab-page .eyebrow span{color:#b3ead9;font-size:.72rem}
+.lab-page .hero-stamp small{color:#b6d7c8;font-size:.66rem}
+.lab-page .hero-meta{color:#b7cfc2;font-size:.68rem;letter-spacing:.08em}
+.lab-page .snapshot-tag{color:#53635a;font-size:.72rem}
+.lab-page .kpi>span{color:#53645a;font-size:.72rem;letter-spacing:.08em}
+.lab-page .kpi small{color:#53645a;font-size:.76rem}
+.lab-page .kpi-index{color:#63766b;font-size:.68rem}
+.lab-page .data-note{color:#53635a;font-size:.82rem}
+.lab-page .section-desc{color:#53635a;font-size:.9rem}
+.lab-page .module-top{color:#b3d5c5;font-size:.68rem;letter-spacing:.08em}
+.lab-page .module-status{color:#b3ead9}
+.lab-page .module-card>p{color:#c7d8cf;font-size:.86rem}
+.lab-page .flow-node{color:#e0eee6}
+.lab-page .flow-node b{color:#b3ead9;font-size:.68rem}
+.lab-page .flow-node span{font-size:.76rem}
+.lab-page .flow-output small{color:#b3ead9;font-size:.68rem}
+.lab-page .flow-output p{color:#c7d8cf;font-size:.82rem}
+.lab-page .balance-panel>span{color:#b3ead9;font-size:.68rem}
+.lab-page .balance-panel strong small{color:#c0d9cb;font-size:.74rem}
+.lab-page .balance-panel>small{color:#c0d0c7;font-size:.74rem}
+.lab-page .transaction-form label{color:#c6d9ce;font-size:.76rem}
+.lab-page .form-feedback{color:#c0d0c7;font-size:.74rem}
+.lab-page .inventory-toolbar small{color:#53635a;font-size:.68rem}
+.lab-page table th{color:#53635a;font-size:.68rem}
+.lab-page table td{font-size:.8rem}
+.lab-page .status{font-size:.68rem}
+.lab-page .table-foot{color:#53635a;font-size:.68rem;letter-spacing:.04em}
+.lab-page .decision-intro>p:not(.eyebrow){color:#c4d5cc;font-size:.92rem}
+.lab-page .decision-intro>a{font-size:.84rem}
+.lab-page .tool-heading{color:#b3ead9;font-size:.68rem}
+.lab-page .tool-formula{color:#c4f4e5;font-size:.82rem}
+.lab-page .tool-inputs label{color:#c4d5cc;font-size:.76rem}
+.lab-page .result-panel>span{color:#c0e8d5;font-size:.68rem}
+.lab-page .result-panel strong small{font-size:.72rem}
+.lab-page .result-panel p{color:#c4d8cb;font-size:.8rem}
+.lab-page .tool-note{color:#c0d0c7;font-size:.74rem}
+.lab-page .next-step>div:first-child>p:last-child{color:#53635a;font-size:.9rem}
+.lab-page .next-links a span,.lab-page .next-links a b{color:#236f61;font-size:.72rem}
+.lab-page .lab-footer{color:#c0d2c8}
+.lab-page .lab-footer .lab-wrap{font-size:.68rem;letter-spacing:.04em}
+@media(max-width:600px){
+  .lab-page .hero-stamp small{font-size:.58rem}
+  .lab-page .hero-meta{font-size:.64rem}
+  .lab-page .kpi-index{font-size:.62rem}
+  .lab-page .kpi>span{font-size:.68rem}
+  .lab-page .kpi small{font-size:.7rem}
+  .lab-page .flow-node span{font-size:.66rem}
+  .lab-page .lab-header nav a,.lab-page .header-contact{font-size:.76rem}
+}
