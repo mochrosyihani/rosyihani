@@ -1,0 +1,24 @@
+name: SEO health check
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-seo:
+    name: Validate sitemap and page SEO
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate SEO essentials
+        run: python3 scripts/check-seo.py
