@@ -143,8 +143,12 @@ def main() -> int:
             continue
 
         relative_name = page_path.relative_to(ROOT).as_posix()
-        title_matches = re.findall(r"<\s*title[^>]*>(.*?)<\s*/\s*title\s*>", source_html, flags=re.IGNORECASE | re.DOTALL)
-        titles = [" ".join(re.sub(r"<[^>]+>", "", html.unescape(value)).split()) for value in title_matches]
+        title_openings = source_html.lower().count("<title>")
+        title_closings = source_html.lower().count("</title>")
+        title_text = ""
+        if title_openings == 1 and title_closings == 1:
+            title_text = source_html.lower().split("<title>", 1)[1].split("</title>", 1)[0]
+        titles = [" ".join(html.unescape(re.sub(r"<[^>]+>", "", title_text)).split())] if title_text else []
         if len(titles) != 1 or not titles[0]:
             fail(errors, f"{relative_name}: expected exactly one non-empty <title>.")
         if len(parser.descriptions) != 1 or not parser.descriptions[0]:
