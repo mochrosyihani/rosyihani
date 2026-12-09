@@ -150,7 +150,7 @@ def main() -> int:
             title_text = source_html.lower().split("<title>", 1)[1].split("</title>", 1)[0]
         titles = [" ".join(html.unescape(re.sub(r"<[^>]+>", "", title_text)).split())] if title_text else []
         if len(titles) != 1 or not titles[0]:
-            fail(errors, f"{relative_name}: expected exactly one non-empty <title>.")
+            fail(errors, f"{relative_name}: expected exactly one non-empty <title> (open={title_openings}, close={title_closings}, sample={source_html[:180]!r}).")
         if len(parser.descriptions) != 1 or not parser.descriptions[0]:
             fail(errors, f"{relative_name}: expected exactly one non-empty meta description.")
         if len(parser.canonicals) != 1 or not parser.canonicals[0]:
