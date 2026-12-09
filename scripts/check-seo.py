@@ -7,6 +7,7 @@ attempt to submit URLs to search engines.
 
 from __future__ import annotations
 
+import html
 import json
 import re
 import sys
@@ -134,14 +135,17 @@ def main() -> int:
 
         parser = PageParser()
         try:
-            parser.feed(page_path.read_text(encoding="utf-8"))
+            source_html = page_path.read_text(encoding="utf-8")
+            parser.feed(source_html)
             parser.close()
         except (OSError, UnicodeError) as exc:
             fail(errors, f"Could not read {page_path.relative_to(ROOT)}: {exc}")
             continue
 
         relative_name = page_path.relative_to(ROOT).as_posix()
-        if len(parser.titles) != 1 or not parser.titles[0]:
+        title_matches = re.findall(r"<title\\b[^>]*>(.*?)</title\\s*>", source_html, flags=re.IGNORECASE | re.DOTALL)
+        titles = [" ".join(re.sub(r"<[^>]+>", "", html.unescape(value)).split()) for value in title_matches]
+        if len(titles) != 1 or not titles[0]:
             fail(errors, f"{relative_name}: expected exactly one non-empty <title>.")
         if len(parser.descriptions) != 1 or not parser.descriptions[0]:
             fail(errors, f"{relative_name}: expected exactly one non-empty meta description.")
