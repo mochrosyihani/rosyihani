@@ -13,7 +13,7 @@ import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,6 +33,8 @@ class PageParser(HTMLParser):
         self.canonicals: list[str] = []
         self.h1_count = 0
         self.jsonld_blocks: list[str] = []
+        self.local_refs: list[str] = []
+        self.anchor_ids: set[str] = set()
         self._in_title = False
         self._in_jsonld = False
         self._title_parts: list[str] = []
@@ -41,6 +43,14 @@ class PageParser(HTMLParser):
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attrs_dict = {key.lower(): value or "" for key, value in attrs}
         tag = tag.lower()
+
+        if attrs_dict.get("id"):
+            self.anchor_ids.add(attrs_dict["id"])
+        if tag == "a" and attrs_dict.get("name"):
+            self.anchor_ids.add(attrs_dict["name"])
+        for attribute in ("href", "src", "poster"):
+            if attrs_dict.get(attribute):
+                self.local_refs.append(attrs_dict[attribute])
 
         if tag == "title":
             self._in_title = True
@@ -97,6 +107,41 @@ def local_file_for_url(url: str, errors: list[str]) -> Path | None:
     return target
 
 
+def local_target_for_reference(
+    reference: str, source_page: Path, errors: list[str]
+) -> tuple[Path | None, str]:
+    """Resolve a same-site link or asset to a repository path and fragment."""
+    relative_source = source_page.relative_to(ROOT).as_posix()
+    source_route = relative_source.removesuffix("index.html")
+    base_url = SITE_URL + source_route
+    resolved = urljoin(base_url, reference)
+    parsed = urlsplit(resolved)
+
+    if parsed.scheme not in {"http", "https"} or parsed.netloc != "mochrosyihani.github.io":
+        return None, ""
+    if not parsed.path.startswith("/rosyihani/"):
+        fail(errors, f"{source_page.relative_to(ROOT)}: local link is outside the project path: {reference}")
+        return None, ""
+
+    relative_target = parsed.path.removeprefix("/rosyihani/")
+    if not relative_target:
+        relative_target = "index.html"
+    elif relative_target.endswith("/"):
+        relative_target += "index.html"
+
+    target = (ROOT / relative_target).resolve()
+    if not target.suffix and target.is_dir():
+        target = target / "index.html"
+    elif not target.suffix and (target / "index.html").is_file():
+        target = target / "index.html"
+
+    if ROOT.resolve() not in target.parents and target != ROOT.resolve():
+        fail(errors, f"{source_page.relative_to(ROOT)}: link resolves outside the repository: {reference}")
+        return None, ""
+
+    return target, unquote(parsed.fragment)
+
+
 def main() -> int:
     errors: list[str] = []
 
@@ -125,6 +170,8 @@ def main() -> int:
     for url in duplicates:
         fail(errors, f"Duplicate sitemap URL: {url}")
 
+    page_parsers: dict[Path, PageParser] = {}
+
     for url in urls:
         page_path = local_file_for_url(url, errors)
         if page_path is None:
@@ -138,6 +185,7 @@ def main() -> int:
             source_html = page_path.read_text(encoding="utf-8")
             parser.feed(source_html)
             parser.close()
+            page_parsers[page_path.resolve()] = parser
         except (OSError, UnicodeError) as exc:
             fail(errors, f"Could not read {page_path.relative_to(ROOT)}: {exc}")
             continue
@@ -166,6 +214,41 @@ def main() -> int:
             except json.JSONDecodeError as exc:
                 fail(errors, f"{relative_name}: JSON-LD block {index} is invalid JSON ({exc}).")
 
+
+    parsed_targets: dict[Path, PageParser] = dict(page_parsers)
+    for source_path, parser in page_parsers.items():
+        for reference in parser.local_refs:
+            target, fragment = local_target_for_reference(reference, source_path, errors)
+            if target is None:
+                continue
+            if not target.is_file():
+                fail(
+                    errors,
+                    f"{source_path.relative_to(ROOT)}: local link or asset does not exist: "
+                    f"{reference} -> {target.relative_to(ROOT) if ROOT.resolve() in target.parents else target}",
+                )
+                continue
+
+            if fragment and target.suffix.lower() in {".html", ".htm"}:
+                target = target.resolve()
+                target_parser = parsed_targets.get(target)
+                if target_parser is None:
+                    target_parser = PageParser()
+                    try:
+                        target_parser.feed(target.read_text(encoding="utf-8"))
+                        target_parser.close()
+                    except (OSError, UnicodeError) as exc:
+                        fail(errors, f"Could not inspect linked page {target.relative_to(ROOT)}: {exc}")
+                        continue
+                    parsed_targets[target] = target_parser
+
+                if fragment not in target_parser.anchor_ids:
+                    fail(
+                        errors,
+                        f"{source_path.relative_to(ROOT)}: fragment '#{fragment}' "
+                        f"does not exist in {target.relative_to(ROOT)}.",
+                    )
+
     robots = ROBOTS_PATH.read_text(encoding="utf-8")
     if not re.search(r"(?im)^\s*Sitemap:\s*" + re.escape(SITE_URL + "sitemap.xml") + r"\s*$", robots):
         fail(errors, "robots.txt must reference the canonical sitemap URL.")
@@ -181,7 +264,7 @@ def main() -> int:
     print(
         "SEO health check passed: "
         f"{len(urls)} sitemap URLs, local page files, title/description/canonical/H1, "
-        "JSON-LD syntax, and robots.txt."
+        "JSON-LD syntax, local links/assets/fragments, and robots.txt."
     )
     print("Note: this check does not measure Google indexing, rankings, or traffic.")
     return 0
